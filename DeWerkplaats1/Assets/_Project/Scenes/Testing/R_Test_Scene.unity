@@ -2401,6 +2401,8 @@ MonoBehaviour:
       m_Priority: 0
     m_Reference: {fileID: 8275859971367427353, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
   rotationSpeed: 200
+  fineControlExponent: 2
+  deadZone: 0.1
 --- !u!114 &319340645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2415,6 +2417,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   correctAngle: -20
   tolerance: 5
+  hearingRange: 90
+  mhzPerDegree: 0.05
 --- !u!1 &322411154
 GameObject:
   m_ObjectHideFlags: 0
@@ -3474,7 +3478,22 @@ MonoBehaviour:
   knobs:
   - {fileID: 319340645}
   - {fileID: 1978915784}
+  holdTime: 1
+  targetFrequency: 96.3
+  frequencyDisplay: {fileID: 0}
+  noiseClip: {fileID: 0}
+  noiseVolume: 0.6
+  noiseVolumeOnStation: 0.05
+  hearingDistance: 12
+  whistleVolume: 0.2
+  whistlePitchFar: 2.5
+  whistlePitchNear: 0.35
+  messageClip: {fileID: 0}
+  messageVolume: 1
   objectToActivate: {fileID: 343671142}
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &503994622
 GameObject:
   m_ObjectHideFlags: 0
@@ -5428,7 +5447,22 @@ MonoBehaviour:
   knobs:
   - {fileID: 1664367963}
   - {fileID: 1437732276}
+  holdTime: 1
+  targetFrequency: 96.3
+  frequencyDisplay: {fileID: 0}
+  noiseClip: {fileID: 0}
+  noiseVolume: 0.6
+  noiseVolumeOnStation: 0.05
+  hearingDistance: 12
+  whistleVolume: 0.2
+  whistlePitchFar: 2.5
+  whistlePitchNear: 0.35
+  messageClip: {fileID: 0}
+  messageVolume: 1
   objectToActivate: {fileID: 699131813}
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!54 &739954342
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8220,6 +8254,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   correctAngle: 15
   tolerance: 5
+  hearingRange: 90
+  mhzPerDegree: 0.05
 --- !u!114 &1437732277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8246,6 +8282,8 @@ MonoBehaviour:
       m_Priority: 0
     m_Reference: {fileID: 8275859971367427353, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
   rotationSpeed: 200
+  fineControlExponent: 2
+  deadZone: 0.1
 --- !u!65 &1437732278
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10734,6 +10772,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   correctAngle: -20
   tolerance: 5
+  hearingRange: 90
+  mhzPerDegree: 0.05
 --- !u!114 &1664367964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10760,6 +10800,8 @@ MonoBehaviour:
       m_Priority: 0
     m_Reference: {fileID: 8275859971367427353, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
   rotationSpeed: 200
+  fineControlExponent: 2
+  deadZone: 0.1
 --- !u!65 &1664367965
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12898,6 +12940,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   correctAngle: 15
   tolerance: 5
+  hearingRange: 90
+  mhzPerDegree: 0.05
 --- !u!114 &1978915785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12924,6 +12968,8 @@ MonoBehaviour:
       m_Priority: 0
     m_Reference: {fileID: 8275859971367427353, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
   rotationSpeed: 200
+  fineControlExponent: 2
+  deadZone: 0.1
 --- !u!65 &1978915786
 BoxCollider:
   m_ObjectHideFlags: 0
