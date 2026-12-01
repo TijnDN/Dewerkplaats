@@ -19,7 +19,7 @@ public class Keypad : MonoBehaviour
         {
             enteredCode.RemoveAt(0);
         }
-
+        CheckCode();
         UpdateDisplay();
     }
     
