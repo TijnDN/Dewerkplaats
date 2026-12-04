@@ -61,6 +61,10 @@ public class Radio : MonoBehaviour
 
     private void Start()
     {
+        // Geen knoppen ingesteld? Pak dan de knoppen die onder de radio hangen.
+        if (knobs == null || knobs.Length == 0)
+            knobs = GetComponentsInChildren<RadioKnob>();
+
         noiseSource = CreateSource("Ruis", noiseClip != null ? noiseClip : CreateNoiseClip(), true);
         whistleSource = CreateSource("Fluittoon", CreateToneClip(880f), true);
         messageSource = CreateSource("Boodschap", null, false);

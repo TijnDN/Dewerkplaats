@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RadioKnob : MonoBehaviour
 {
-    [Tooltip("Hoek (graden rond de X-as) waarop deze knop goed staat.")]
+    [Tooltip("Hoek (graden rond de draaias) waarop deze knop goed staat. Kies iets anders dan de beginstand!")]
     public float correctAngle;
 
     [Tooltip("Hoeveel graden de knop ernaast mag staan en toch goed is.")]
@@ -14,28 +14,34 @@ public class RadioKnob : MonoBehaviour
     [Tooltip("Hoeveel MHz het display verspringt per graad draaien. Grove knop bijv. 0,1, fijne knop bijv. 0,01.")]
     public float mhzPerDegree = 0.05f;
 
-    private Quaternion startRotation;
-    private float startAngle;
+    [Tooltip("As waar de knop omheen draait, in de ruimte van de radio. X = (1,0,0), Z = (0,0,1). Draait de knop scheef? Probeer een andere as.")]
+    public Vector3 localAxis = Vector3.right;
 
-    private void Awake()
+    private void Start()
     {
-        startRotation = transform.rotation;
-        startAngle = transform.eulerAngles.x;
+        if (IsCorrect())
+            Debug.LogWarning($"RadioKnob '{name}' staat bij de start al goed (correctAngle {correctAngle}). Kies een andere correctAngle, anders is de puzzel meteen opgelost.", this);
     }
 
-    /// <summary>
-    /// Huidige hoek rond de wereld-X-as. Werkt ook voorbij 90 graden,
-    /// waar eulerAngles.x omklapt.
-    /// </summary>
+    /// <summary>Huidige hoek van de knop rond zijn draaias (-180 tot 180).</summary>
     public float CurrentAngle
     {
         get
         {
-            Quaternion delta = transform.rotation * Quaternion.Inverse(startRotation);
-            delta.ToAngleAxis(out float angle, out Vector3 axis);
+            Vector3 axis = localAxis.normalized;
+            Quaternion q = transform.localRotation;
+
+            // Alleen het deel van de rotatie rond de draaias (swing-twist).
+            Vector3 projected = Vector3.Dot(new Vector3(q.x, q.y, q.z), axis) * axis;
+            Quaternion twist = new Quaternion(projected.x, projected.y, projected.z, q.w);
+            float length = Mathf.Sqrt(twist.x * twist.x + twist.y * twist.y + twist.z * twist.z + twist.w * twist.w);
+            if (length < 0.0001f)
+                return 0f;
+
+            twist = new Quaternion(twist.x / length, twist.y / length, twist.z / length, twist.w / length);
+            twist.ToAngleAxis(out float angle, out Vector3 twistAxis);
             if (angle > 180f) angle -= 360f;
-            float signedAngle = angle * Mathf.Sign(Vector3.Dot(axis, Vector3.right));
-            return startAngle + signedAngle;
+            return angle * Mathf.Sign(Vector3.Dot(twistAxis, axis));
         }
     }
 
