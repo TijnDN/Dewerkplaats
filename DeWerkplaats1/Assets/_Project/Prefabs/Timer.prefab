@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4194239410502378382}
+  - component: {fileID: 7626647811891179968}
   m_Layer: 0
   m_Name: Timer
   m_TagString: Untagged
@@ -32,6 +33,22 @@ Transform:
   - {fileID: 7119009195088531077}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7626647811891179968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5200911841342872517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05ac740aee961db4b8fb85bed3caf894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  currentTime: 0
+  maxTime: 500
+  started: 0
+  text: {fileID: 172091388278454759}
 --- !u!1001 &6657896086518568902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -105,6 +122,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce8ce6059e8d6f24ba0705f982879004, type: 3}
+--- !u!114 &172091388278454759 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6775380881023086113, guid: ce8ce6059e8d6f24ba0705f982879004, type: 3}
+  m_PrefabInstance: {fileID: 6657896086518568902}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!4 &7119009195088531077 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4516639913216235843, guid: ce8ce6059e8d6f24ba0705f982879004, type: 3}
