@@ -14,24 +14,31 @@ public class LightFlicker : MonoBehaviour
 
     private void Update()
     {
-        int r = Random.Range(0, 10);
-        if (r >= 8)
+        if (flicker)
         {
-            curFlicker = true;
-        }
-        else 
-        {
-            int f = Random.Range(0, 5);
-            curFlicker = false;
-            light.intensity = lightLevels[r];
+            int r = Random.Range(0, 10);
+            if (r >= 5)
+            {
+                curFlicker = true;
+            }
+            else 
+            {
+                curFlicker = false;
+                light.intensity = lightLevels[1];
+            }
         }
     }
 
     private void FixedUpdate()
     {
-        if (curFlicker)
+        if (flicker && curFlicker)
         {
-            
+            int f = Random.Range(0, lightLevels.Length);
+            light.intensity = lightLevels[f];
+        }
+        else
+        {
+            light.intensity = lightLevels[1];
         }
     }
 }
