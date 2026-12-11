@@ -45,14 +45,14 @@ public class Timer : MonoBehaviour
     }
 
     [ContextMenu("Start Timer")]
-    void StartTimer()
+    public void StartTimer()
     {
         currentTime = maxTime;
         started = true;
     }
 
     [ContextMenu("Continue/Pause Timer")]
-    void PauseContinue()
+    public void PauseContinue()
     {
         started = !started;
     }
