@@ -48,6 +48,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6640943735025552468, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4969230367021307083, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -4969230367021307083, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -55,6 +63,18 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
       propertyPath: m_Name
       value: Muur (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3487082516463041422, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4803190018664496415, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
+      propertyPath: m_CastShadows
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4803190018664496415, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4803190018664496415, guid: a0736ae07b485ca4b8ae38db511501c6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
