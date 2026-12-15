@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using TMPro;
 
 public class Timer : MonoBehaviour
@@ -6,7 +7,9 @@ public class Timer : MonoBehaviour
     public float currentTime;
     public float maxTime;
     public bool started;
+    public bool failed;
     public TMP_Text text;
+    public GameManager gm;
 
     private void Start()
     {
@@ -16,44 +19,69 @@ public class Timer : MonoBehaviour
     
     private void Update()
     {
-        if (started)
+        if(started == true)
         {
             currentTime -= Time.deltaTime;
-            UpdateDisplay();
-            if (currentTime <= 0)
+            if(currentTime <= 0)
             {
-                TimeUp();
                 started = false;
+                failed = true;
+                gm.FailGame();
             }
         }
+        UpdateDisplay();
     }
 
     void UpdateDisplay()
     {
-        int minutes = Mathf.FloorToInt(currentTime / 60);
-        int seconds = Mathf.FloorToInt(currentTime % 60);
-        if (seconds <= 9)
+        bool a = true;
+        if (failed == false)
         {
-            text.text = minutes + ": 0" + seconds;
+            int minutes = Mathf.FloorToInt(currentTime / 60);
+            int seconds = Mathf.FloorToInt(currentTime % 60);
+            if (seconds <= 9)
+            {
+                text.text = minutes + ":0" + seconds;
+            }
+            else 
+            {
+                text.text = minutes + ":" + seconds;
+            }
         }
-        text.text = minutes + ":" + seconds;
+        else
+        {
+            if(a == true)
+            {
+                text.text = "!?:!?";
+                StartCoroutine(Wait());
+                a = false;
+            }
+            if(a == false)
+            {
+                text.text = "?!:?!";
+                StartCoroutine(Wait());
+                a = true;
+            }
+            
+        }
     }
 
-    private void TimeUp()
-    {
-        // whatever needs to be put here to make the game end and a retry pop-up comes.
-    }
 
     [ContextMenu("Start Timer")]
     public void StartTimer()
     {
         currentTime = maxTime;
         started = true;
+        failed = false;
     }
 
     [ContextMenu("Continue/Pause Timer")]
     public void PauseContinue()
     {
         started = !started;
+    }
+    IEnumerator Wait()
+    {
+        yield return new WaitForSeconds(0.3f);
     }
 }

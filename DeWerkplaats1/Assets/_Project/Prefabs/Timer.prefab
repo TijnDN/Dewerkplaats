@@ -46,9 +46,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   currentTime: 0
-  maxTime: 500
-  started: 0
+  maxTime: 300
+  started: 1
+  failed: 0
   text: {fileID: 172091388278454759}
+  gm: {fileID: 0}
 --- !u!1001 &6657896086518568902
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6,7 +6,6 @@ public class GameManager : MonoBehaviour
     [Header("Props and items")]
     public Transform propsParent;
     public List<SpawnData> spawnList = new List<SpawnData>();
-     
 
     [Header("Fuse Puzzle")]
     public Transform fusePuzzle;
@@ -28,9 +27,44 @@ public class GameManager : MonoBehaviour
     public Vector3 keypadLocation;
     public Quaternion keypadRotation;
     public GameObject keypadPrefab;
+
+    [Header("Hint System")]
+    private int i;
+    public bool hint;
+    public string[] hints; // 0 = hint 1, etc....
+    public float interval = 90;
+    public float curCooldown = 90;
     
-    [Header("Extra Variables")]
+    [Header("Extra Necessary Variables")]
     public Timer timer;
+
+
+    private void FixedUpdate()
+    {
+        if(!timer.failed && hint)
+        {
+            curCooldown -= Time.deltaTime;
+            if(curCooldown <= 0)
+            {
+                curCooldown = interval;
+                RevealHint();
+            }
+        }
+    }
+
+    void RevealHint()
+    {
+        if (hints.Length == i)
+        {
+            return;
+        }
+        else
+        {
+            // hints[i];
+            // what has to be done to reveal a hint
+            i++;
+        }
+    }
 
     void StartGame()
     {
@@ -39,6 +73,11 @@ public class GameManager : MonoBehaviour
         ResetEnviremont();       // reset all envirementol settings/changes/interactables/lights
 
         timer.StartTimer();            // Start Timer so the player can start
+    }
+
+    public void FailGame()
+    {
+        
     }
 
     [ContextMenu("Reset Puzzles")]
