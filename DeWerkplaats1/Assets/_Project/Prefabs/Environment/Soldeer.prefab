@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7527796523930828784}
   - component: {fileID: 5372866824891569884}
   - component: {fileID: 3723428809429307900}
+  - component: {fileID: 8748664092611326389}
   m_Layer: 0
   m_Name: SoleerBaut
   m_TagString: Untagged
@@ -90,6 +91,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8748664092611326389
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258936423115901900}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.037286885, y: 0.25715616, z: 0.03920576}
+  m_Center: {x: 0, y: 0.08050093, z: 0.00000047757857}
 --- !u!1 &336308253938363052
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,6 +123,7 @@ GameObject:
   - component: {fileID: 7695738605021990760}
   - component: {fileID: 2167390574930564378}
   - component: {fileID: 1193419608496070265}
+  - component: {fileID: 2703657474678943190}
   m_Layer: 0
   m_Name: StandaardSoleerBaut
   m_TagString: Untagged
@@ -180,6 +203,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &2703657474678943190
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336308253938363052}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.045853697, y: 0.0558671, z: 0.07901981}
+  m_Center: {x: -0.000000955537, y: 0.00081437733, z: -0.01560444}
 --- !u!1 &424453094560442086
 GameObject:
   m_ObjectHideFlags: 0
