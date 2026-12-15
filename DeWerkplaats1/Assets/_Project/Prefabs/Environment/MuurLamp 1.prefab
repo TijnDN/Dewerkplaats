@@ -99,7 +99,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3417569526374512943}
-  - component: {fileID: -49692681718432884}
   m_Layer: 0
   m_Name: MuurLamp 1
   m_TagString: Untagged
@@ -125,27 +124,6 @@ Transform:
   - {fileID: 1091471854652351067}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &-49692681718432884
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1870694346869448856}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2867597403099126820
 GameObject:
   m_ObjectHideFlags: 0
@@ -157,6 +135,7 @@ GameObject:
   - component: {fileID: 6380119289764544335}
   - component: {fileID: 3080254765892388204}
   - component: {fileID: 5753927654666985988}
+  - component: {fileID: 1832215642508854096}
   m_Layer: 0
   m_Name: MuurLamp
   m_TagString: Untagged
@@ -236,6 +215,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1832215642508854096
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2867597403099126820}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.15234792, y: 0.38344237, z: 0.25103307}
+  m_Center: {x: -0.14821303, y: -0.007137805, z: 0.044291425}
 --- !u!1 &8678945107726495599
 GameObject:
   m_ObjectHideFlags: 0
